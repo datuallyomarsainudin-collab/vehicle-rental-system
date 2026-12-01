@@ -1,0 +1,45 @@
+<?php
+// Vehicle Rental Information System - Datu Allyomar G. Sainudin
+require_once 'config.php';
+
+$id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$record = false;
+
+if ($id !== false) {
+    $stmt = $pdo->prepare('SELECT * FROM rentals WHERE id = :id');
+    $stmt->execute([':id' => $id]);
+    $record = $stmt->fetch();
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Rental</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #444; padding: 6px 10px; text-align: left; }
+        .error { color: #b00020; }
+        footer { margin-top: 30px; font-size: 0.85em; color: #555; }
+    </style>
+</head>
+<body>
+<?php if (!$record): ?>
+    <h1>Record not found</h1>
+    <p><a href="index.php">Back</a></p>
+<?php else: ?>
+    <h1>View Rental</h1>
+        <table>
+            <tr><th>ID</th><td><?= htmlspecialchars($record['id'], ENT_QUOTES, 'UTF-8') ?></td></tr>
+            <tr><th>Customer Name</th><td><?= htmlspecialchars($record['customer_name'], ENT_QUOTES, 'UTF-8') ?></td></tr>
+            <tr><th>Vehicle Plate Number</th><td><?= htmlspecialchars($record['vehicle_plate'], ENT_QUOTES, 'UTF-8') ?></td></tr>
+            <tr><th>Rental Start Date</th><td><?= htmlspecialchars($record['rental_start'], ENT_QUOTES, 'UTF-8') ?></td></tr>
+            <tr><th>Return Date</th><td><?= htmlspecialchars($record['return_date'], ENT_QUOTES, 'UTF-8') ?></td></tr>
+        </table>
+    <p><a href="index.php">Back</a></p>
+<?php endif; ?>
+
+    <footer>Prepared by Datu Allyomar G. Sainudin</footer>
+</body>
+</html>
